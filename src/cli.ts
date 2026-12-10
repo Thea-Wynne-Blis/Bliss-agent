@@ -49,7 +49,7 @@ const HELP = `bliss-agent · Stage 0
   BLISS_PROVIDER BLISS_BASE_URL BLISS_MODEL BLISS_API_KEY
   BLISS_MAX_TURNS BLISS_CONTEXT_CHARS BLISS_BASH_TIMEOUT_MS BLISS_MAX_OUTPUT_BYTES
 
-provider=deepseek 时端点与模型名有默认值（https://api.deepseek.com、deepseek-chat），
+provider=deepseek 时端点与模型名有默认值（https://api.deepseek.com、deepseek-v4-pro），
 只需在 .env 里填 BLISS_API_KEY；要换模型再覆盖 BLISS_MODEL 即可。
 `
 
@@ -238,6 +238,7 @@ async function main(): Promise<number> {
   let completionTokens = 0
   let finalText = ''
   let finalReason: string = 'completed'
+  let streamedText = false
 
   const events: AsyncIterable<AgentEvent> = runAgent({
     provider,
@@ -264,6 +265,7 @@ async function main(): Promise<number> {
         printLine(`── 第 ${event.turn} 轮 ──`)
         break
       case 'text_delta':
+        streamedText = true
         write(event.text)
         break
       case 'assistant_message':
@@ -309,7 +311,8 @@ async function main(): Promise<number> {
   print(`决策账本: ${path.relative(config.root, session.ledgerFile)}`)
   if (promptTokens > 0) print(`token 估算（本地）: ~${Math.ceil(promptTokens / 1000)}k`)
   print(`续跑: node src/cli.ts --resume ${session.id} --provider ${config.provider}`)
-  if (finalText !== '') {
+  // 正文已经流式打过了，这里只在"一个字都没流过"时补一次
+  if (finalText !== '' && !streamedText) {
     print()
     print(finalText)
   }

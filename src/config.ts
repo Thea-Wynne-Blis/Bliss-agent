@@ -18,7 +18,7 @@ export type { ProviderName }
 
 /** deepseek = 官方 OpenAI 兼容端点。端点与模型名给默认值，.env 里只填 key。 */
 const DEEPSEEK_BASE_URL = 'https://api.deepseek.com'
-const DEEPSEEK_MODEL = 'deepseek-chat'
+const DEEPSEEK_MODEL = 'deepseek-v4-pro'
 
 export type Config = {
   root: string

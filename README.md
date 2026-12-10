@@ -33,7 +33,7 @@ BLISS_PROVIDER=deepseek
 BLISS_API_KEY=<你的 key>
 ```
 
-端点与模型名有默认值（`https://api.deepseek.com`、`deepseek-chat`），要换模型再写
+端点与模型名有默认值（`https://api.deepseek.com`、`deepseek-v4-pro`），要换模型再写
 `BLISS_MODEL`。然后：
 
 ```bash
