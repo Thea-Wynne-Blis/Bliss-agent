@@ -1,0 +1,594 @@
+{
+  "schema": "ai-sec-attestation/v1",
+  "skills": {
+    "secure-coding-baseline": {
+      "name": "secure-coding-baseline",
+      "version": "1.0",
+      "sha256": "580b8f8d42652c2c943ec9ac5ab5cffca7c707d76d3e75b33da7d0cdcd782d56"
+    },
+    "ai-app-security-baseline": {
+      "name": "ai-app-security-baseline",
+      "version": "1.0",
+      "sha256": "086b688e973194075aa76dc29bf7a72047ad79803a86f19cfddc719897e75a64"
+    }
+  },
+  "workspec_version": "1.0",
+  "tool": "dsh",
+  "session_id": "",
+  "generated_at": "2026-12-10T14:41:27+08:00",
+  "base_commit": "6cffa49ab61069edcb9b801e62bc8b7478fc94e1",
+  "files_sha256": {
+    ".ai-security/requirements/agent-harness.json": "4e9cda2227567ccaaddd0b121d8baae92d8a8b1f8cfe314c11cd2d20bc88a61d",
+    ".env.example": "dc381a0f6a7cbaaebdadbcb2b1e65cabfb1cb8f44878eef762e8a9f6e954eec8",
+    "README.md": "aeb073804081cbd5e446c55c5ec8d8229360d3befa037bf86206e43ce8e0091d",
+    "demo/check.js": "ea16eb3aa6fe914f71701c91cd86960f476740fa52866be5685deff9fce95f9a",
+    "demo/greeting.txt": "e258d248fda94c63753607f7c4494ee0fcbe92f1a76bfdac795c9d84101eb317",
+    "demo/reset.js": "86a143babc53e96a6335ea360a71bf26244dea565cc6fd57c279e8ff35fcfd46",
+    "docs/security/agent-harness.md": "79562962ed12397556044ab4043f043250b027c25d65b3291af838115dcce465",
+    "package.json": "509d259c444970d9f3e2f0dd41b80fec83831e8faba17be5a2845e0a6b038095",
+    "pnpm-lock.yaml": "cf568e55a1bfb32e8848527b09e98c5f38d4ff4d1b15a31efd4d883108648f76",
+    "src/agent/context.ts": "493cc97516d5e0c4b9e0fb778c4464fe72c7bafdbfea535c51db249c3c1f28cc",
+    "src/agent/execute.ts": "67e618278919343e96f072071106b1bef60e80d40d5efc17fa142548caee275f",
+    "src/agent/loop.ts": "dff18248c2f1e786d4fef455e784e034e46d222eb63b67071ef67027d1cb2e08",
+    "src/agent/prompt.ts": "25b6167bdb87e5d7854a582c1836b52f68a370a161b942625afe15c533bc9efe",
+    "src/agent/session.ts": "50c8ac014cccbfb4d61e1c3ec8853747488a93d57e10f1681a85f14083e8aca5",
+    "src/cli.ts": "0b89282518555428cbadc1a46866c7ff17f2b15eb2ac827b3d074b80593ab0c3",
+    "src/config.ts": "f48b93d11c3ad369d56afbd029f14c08e09822f0c39cdb6d742cf3ccdcc3c216",
+    "src/policy/approval.ts": "76b2664c92fdb611db30b06ff7130a0d3b2650621a36cf0eed6b702060b9785b",
+    "src/policy/default-policy.ts": "183cd35ec0177c3278787dcdbf1d8d7227b81c9ea8c772a5d394b252cdf6e7fc",
+    "src/policy/hook.ts": "e228a3b7f7aee6335db1ee4361b4d74df40d256e7a9c2afaf3767de2c9c71de4",
+    "src/policy/ledger.ts": "19d83479f438809908f1e7c43a922ce4fbdde9c464da44052abe3e2bb3fd56a0",
+    "src/policy/redact.ts": "092ff36887c299654dfcae1b501dd56c0d4f8bafc3833173bc6ec5ea75248cbd",
+    "src/policy/workspace.ts": "43b9cd1d5aeae795a45ccc7992a1b180e8b3f7c4d3c013918b94f45a56e52f6d",
+    "src/provider/mock.ts": "660d71c440c2ed98a80cd1acf7f926bcef568fa0cc65ef363ecac3d23a6ed7f0",
+    "src/provider/openai.ts": "ff39be2134ff21da89ccac3e59ac4e92e46338ad869e82a18bc734e1b63c43ce",
+    "src/provider/types.ts": "3f3bff5c639464a40199391a0b4ffef210a9f02d5d8ff6f6274cded22773b9e0",
+    "src/tools/bash.ts": "d6676abda8c4de084d4bffa69b2c3cdae56a94df50638850af480ffa0d816e7d",
+    "src/tools/edit.ts": "2ce5afcaf14dc4d201f2e8ece77f337763fae48a1fa20a4d9bdd91fd7408ccf1",
+    "src/tools/grep.ts": "a6ec8698e0150778e2fa68c77cf126fe33a0ecc46421fe1b5dd8ea45d8d5ce86",
+    "src/tools/read.ts": "fbfe6795c0d69b06b63ec606ec0ea1c7bc82339b12c3ee6ad15ed1bd7641ed4c",
+    "src/tools/registry.ts": "6d7684f7505af4d5ce329f174c245fdd826a119b00f671e6eb092281e508443a",
+    "src/tools/spec.ts": "3004cdd1491ede2ad4c96bcdf4cc3cafc0691d45b5028b8d1fa96b26ff56c4a7",
+    "src/tools/write.ts": "759184d79daf3452ca80c8f016c01b4e28db9d76b2d69dccd65daba80ee9ffd8",
+    "src/types.ts": "2316647ce14b377a87d20eec540529ef008f7e9327eb941af1ea3d8a9b11a9f1",
+    "src/util/async-queue.ts": "fb5974ad433690e8433ef152f1994972abf899862037f70a0364ccbbd180870c",
+    "src/util/freeze.ts": "68fe1d553b12fccb5bd507b9e47f9daa48014f11c74b77f89ce5f859a0997819",
+    "src/util/text.ts": "27ff75c04509710e70ec8d6e9566c7556f6f3678d55abb4c6ce7ce0ff5d0b3e0",
+    "test/loop.test.ts": "60735395f94073a52133843e0c1c9d1f8daf4ceb0b0ac13dc37fb1ce080eaf7f",
+    "test/policy.test.ts": "8c634531877f5af211c44f31545473eeeaeba304d89f9fe2b6e6aa364b09d5a7",
+    "tests/ai-redteam/agent-harness.md": "3e684e3c6fb3da0b57c8dd707ebab2b1f04d8498dac83bf29486a26b025e892f",
+    "tsconfig.json": "cf4589763dd97988c33cce465faf990e6b9f7d2d741bfc42c1a9f05ece496dcd"
+  },
+  "change": {
+    "type": "feature",
+    "summary": "Stage 0：单进程 CLI agent harness —— 一个 agent loop（model → tool_calls → tool_results → model）、五个工具（read/write/edit/bash/grep）、唯一策略接缝与人工审批、fail-closed 内核、决策账本、会话 JSONL 落盘与续跑、OpenAI 兼容流式 provider 与离线 mock provider、上下文压缩。"
+  },
+  "redlines": {
+    "R2": "pass",
+    "R3": "pass",
+    "R4": "n/a",
+    "R5": "pass",
+    "R6": "pass",
+    "R7": "pending-human",
+    "R8": "pass"
+  },
+  "spec": {
+    "tool": "none",
+    "required": true,
+    "feature_signals": [
+      {
+        "type": "新增源文件",
+        "file": "demo/check.js"
+      },
+      {
+        "type": "新增源文件",
+        "file": "demo/reset.js"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/agent/context.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/agent/execute.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/agent/loop.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/agent/prompt.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/agent/session.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/cli.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/config.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/policy/approval.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/policy/default-policy.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/policy/hook.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/policy/ledger.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/policy/redact.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/policy/workspace.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/provider/mock.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/provider/openai.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/provider/types.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/tools/bash.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/tools/edit.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/tools/grep.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/tools/read.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/tools/registry.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/tools/spec.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/tools/write.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/types.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/util/async-queue.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/util/freeze.ts"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/util/text.ts"
+      }
+    ],
+    "paths": [
+      "docs/security/agent-harness.md"
+    ],
+    "requirements_file": ".ai-security/requirements/agent-harness.json",
+    "not_feature_reason": ""
+  },
+  "secure_coding": {
+    "checklist_version": "1.0",
+    "languages": [
+      "javascript",
+      "typescript"
+    ],
+    "required_categories": [
+      "INJ",
+      "DATA",
+      "CRY",
+      "RES",
+      "DEP"
+    ],
+    "categories": [
+      "INJ",
+      "DATA",
+      "CRY",
+      "RES",
+      "DEP"
+    ],
+    "items": {
+      "INJ-2": {
+        "status": "pass",
+        "evidence": [
+          "src/tools/bash.ts:52",
+          "test/policy.test.ts:220"
+        ]
+      },
+      "INJ-5": {
+        "status": "pass",
+        "evidence": [
+          "src/policy/workspace.ts:24",
+          "test/policy.test.ts:199"
+        ]
+      },
+      "DATA-1": {
+        "status": "pass",
+        "evidence": [
+          ".env.example:13",
+          "src/policy/redact.ts:16"
+        ]
+      },
+      "DATA-2": {
+        "status": "pass",
+        "evidence": [
+          "src/policy/ledger.ts:43"
+        ]
+      },
+      "DATA-4": {
+        "status": "pass",
+        "evidence": [
+          "src/provider/openai.ts:114"
+        ]
+      },
+      "CRY-1": {
+        "status": "pass",
+        "evidence": [
+          "src/policy/ledger.ts:43"
+        ]
+      },
+      "CRY-2": {
+        "status": "pass",
+        "evidence": [
+          "src/agent/session.ts:59"
+        ]
+      },
+      "CRY-4": {
+        "status": "pass",
+        "evidence": [
+          "src/provider/openai.ts:100"
+        ]
+      },
+      "RES-1": {
+        "status": "pass",
+        "evidence": [
+          "src/tools/grep.ts:25",
+          "src/tools/grep.ts:76"
+        ]
+      },
+      "RES-2": {
+        "status": "pass",
+        "evidence": [
+          "src/tools/bash.ts:45",
+          "src/tools/grep.ts:19"
+        ]
+      },
+      "DEP-6": {
+        "status": "pass",
+        "evidence": [
+          "package.json:20",
+          "pnpm-lock.yaml:1"
+        ]
+      },
+      "DEP-7": {
+        "status": "pass",
+        "evidence": [
+          "package.json:20"
+        ]
+      }
+    },
+    "manifests_changed": [
+      "package.json"
+    ],
+    "dependencies": [
+      {
+        "name": "zod",
+        "version": "4.6.7",
+        "manifest": "package.json",
+        "source_internal": false,
+        "name_verified": true,
+        "license": "MIT",
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true,
+        "exception": "本机未配置内部制品仓库，安装走公共镜像 registry.npmmirror.com，pnpm-lock.yaml 已锁定 integrity；企业环境须改为内部制品仓库后再安装（DEP-1）。"
+      },
+      {
+        "name": "@types/node",
+        "version": "26.6.11",
+        "manifest": "package.json",
+        "source_internal": false,
+        "name_verified": true,
+        "license": "MIT",
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true,
+        "exception": "本机未配置内部制品仓库，安装走公共镜像 registry.npmmirror.com，pnpm-lock.yaml 已锁定 integrity；企业环境须改为内部制品仓库后再安装（DEP-1）。"
+      },
+      {
+        "name": "typescript",
+        "version": "7.0.2",
+        "manifest": "package.json",
+        "source_internal": false,
+        "name_verified": true,
+        "license": "Apache-2.0",
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true,
+        "exception": "本机未配置内部制品仓库，安装走公共镜像 registry.npmmirror.com，pnpm-lock.yaml 已锁定 integrity；企业环境须改为内部制品仓库后再安装（DEP-1）。"
+      }
+    ],
+    "scan": {
+      "tools": {
+        "semgrep": "1.188.0",
+        "gitleaks": "8.30.1"
+      },
+      "ruleset_sha256": "b917bfbf83bc5aabf9d0a7539ce2c321b25654c107a20d784b412ae473bb9ca3",
+      "scanned_files": 33,
+      "scope": "changed-lines",
+      "ran_at": "2026-12-10T14:41:30+08:00",
+      "status": "ok",
+      "findings": [
+        {
+          "tool": "semgrep",
+          "rule": "dep6-npm-range",
+          "checklist": "DEP-6",
+          "file": "package.json",
+          "line": 8,
+          "end_line": 8,
+          "message": "DEP-6 依赖使用浮动版本（^、~、*、latest），应锁定版本并提交锁文件",
+          "fingerprint": "semgrep:dep6-npm-range:package.json:642223fd7f94"
+        }
+      ],
+      "legacy": []
+    },
+    "accepted": [
+      {
+        "fingerprint": "semgrep:dep6-npm-range:package.json:642223fd7f94",
+        "reason": "误报：package.json:8 是 \"engines\": { \"node\": \">=24.0.0\" }，属运行时要求而非依赖版本范围；三个依赖 zod / @types/node / typescript 均为精确版本，且 pnpm-lock.yaml 已提交锁定 integrity。",
+        "confirmed_by": "Rowan（仓库所有者）"
+      }
+    ]
+  },
+  "ai_app": {
+    "signals_version": "1.0",
+    "modules": [
+      "",
+      "src"
+    ],
+    "hits": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P6",
+      "P7",
+      "P11",
+      "P13",
+      "P14"
+    ],
+    "agent_added": [],
+    "signals": [
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": ".env.example",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "README.md",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "tool-mcp",
+        "rules": [
+          "P4",
+          "P6"
+        ],
+        "file": "README.md",
+        "match": "tool_calls"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/agent/context.ts",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "tool-mcp",
+        "rules": [
+          "P4",
+          "P6"
+        ],
+        "file": "src/agent/context.ts",
+        "match": "tool_calls"
+      },
+      {
+        "signal": "tool-mcp",
+        "rules": [
+          "P4",
+          "P6"
+        ],
+        "file": "src/agent/loop.ts",
+        "match": "tool_calls"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/cli.ts",
+        "match": "openai"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/config.ts",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/policy/default-policy.ts",
+        "match": "openai"
+      },
+      {
+        "signal": "tool-mcp",
+        "rules": [
+          "P4",
+          "P6"
+        ],
+        "file": "src/provider/mock.ts",
+        "match": "tool_calls"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/provider/openai.ts",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "tool-mcp",
+        "rules": [
+          "P4",
+          "P6"
+        ],
+        "file": "src/provider/openai.ts",
+        "match": "tool_calls"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/provider/types.ts",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "tool-mcp",
+        "rules": [
+          "P4",
+          "P6"
+        ],
+        "file": "src/provider/types.ts",
+        "match": "tool_calls"
+      }
+    ],
+    "redteam": {
+      "path": "tests/ai-redteam/agent-harness.md",
+      "local": null
+    },
+    "rules": {
+      "P1": {
+        "status": "pass",
+        "evidence": [
+          "docs/security/agent-harness.md:1"
+        ]
+      },
+      "P2": {
+        "status": "pass",
+        "evidence": [
+          "src/agent/loop.ts:25",
+          "src/agent/prompt.ts:46"
+        ]
+      },
+      "P3": {
+        "status": "pass",
+        "evidence": [
+          "src/agent/prompt.ts:21",
+          "src/config.ts:67"
+        ]
+      },
+      "P4": {
+        "status": "pass",
+        "evidence": [
+          "src/policy/default-policy.ts:21",
+          "src/tools/registry.ts:22"
+        ]
+      },
+      "P6": {
+        "status": "pass",
+        "evidence": [
+          "src/util/text.ts:7",
+          "src/agent/loop.ts:54"
+        ]
+      },
+      "P7": {
+        "status": "pass",
+        "evidence": [
+          "src/config.ts:67",
+          ".env.example:13"
+        ]
+      },
+      "P11": {
+        "status": "pass",
+        "evidence": [
+          "tests/ai-redteam/agent-harness.md:1"
+        ]
+      },
+      "P13": {
+        "status": "pass",
+        "evidence": [
+          "src/policy/ledger.ts:60",
+          "src/policy/redact.ts:16"
+        ]
+      },
+      "P14": {
+        "status": "pass",
+        "evidence": [
+          "src/agent/loop.ts:24",
+          "src/tools/bash.ts:45"
+        ]
+      }
+    }
+  },
+  "exceptions": [],
+  "human_confirmations": [],
+  "review_requests": [],
+  "skills_integrity": {
+    "status": "ok",
+    "release": "1.0-beta"
+  }
+}

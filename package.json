@@ -1,0 +1,26 @@
+{
+  "name": "bliss-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A minimal agent harness built from scratch: one loop, five tools, one policy seam.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "bliss": "./src/cli.ts"
+  },
+  "scripts": {
+    "dev": "node src/cli.ts",
+    "demo": "node demo/reset.js && node src/cli.ts --provider mock --auto-approve --task \"把 demo/greeting.txt 里的 hello 改成 world，然后跑 node demo/check.js 直到通过\"",
+    "test": "node --test test/policy.test.ts test/loop.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}
